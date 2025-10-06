@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Test Topic Selection</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-error {
+            background: #fee;
+            color: #c33;
+            border-left: 4px solid #c33;
+        }
+
+        .alert-success {
+            background: #efe;
+            color: #3c3;
+            border-left: 4px solid #3c3;
+        }
+
+        .alert-warning {
+            background: #ffeaa7;
+            color: #d63031;
+            border-left: 4px solid #d63031;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            color: #1976d2;
+            border-left: 4px solid #1976d2;
+        }
+
+        .camera-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        video {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            border: 3px solid #667eea;
+            background: #000;
+        }
+
+        canvas {
+            display: none;
+        }
+
+        .privacy-notice {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #555;
+            border-left: 4px solid #667eea;
+        }
+
+        .privacy-notice h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .privacy-notice ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .privacy-notice li {
+            margin-bottom: 6px;
+        }
+
+        .topic-selection {
+            margin: 20px 0;
+        }
+
+        .topic-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: background 0.2s;
+        }
+
+        .topic-item:hover {
+            background: #e9ecef;
+        }
+
+        .topic-item input[type="checkbox"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .topic-item label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+            font-weight: normal;
+        }
+
+        .submission-info {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .submission-info strong {
+            color: #856404;
+        }
+
+        .photo-preview {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .photo-preview img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 2px solid #28a745;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #999;
+            position: relative;
+        }
+
+        .step.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .step.completed {
+            background: #28a745;
+            color: white;
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 2px;
+            background: #e0e0e0;
+            right: -35px;
+            top: 50%;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .countdown {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .capture-status {
+            text-align: center;
+            padding: 20px;
+            font-size: 16px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" x-data="testApp()">
+        <div class="logo">
+            <h1>🎓 TEK-UP University</h1>
+            <p>White Test Topic Selection</p>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator" x-show="currentStep !== 'login'">
+            <div class="step" :class="{'completed': currentStep !== 'camera', 'active': currentStep === 'camera'}">1
+            </div>
+            <div class="step" :class="{'completed': currentStep === 'submit', 'active': currentStep === 'topics'}">2
+            </div>
+            <div class="step" :class="{'active': currentStep === 'submit'}">3</div>
+        </div>
+
+        <!-- Alerts -->
+        <div x-show="alert.show" class="alert" :class="'alert-' + alert.type" x-text="alert.message"></div>
+
+        <!-- LOGIN SCREEN -->
+        <div x-show="currentStep === 'login'">
+            <h2 style="margin-bottom: 20px; color: #333;">Student Login</h2>
+
+            <div class="privacy-notice">
+                <h3>📋 Privacy Notice</h3>
+                <ul>
+
+                    <li>To ensure one submission per student</li>
+                    <li>To prevent duplicate or fraudulent submissions</li>
+                    <li>To maintain academic integrity</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Your privacy rights:</strong></p>
+                <ul>
+
+                    <li>Only perceptual hashes are used for duplicate detection</li>
+                    <li>No facial recognition or biometric identification</li>
+                    <li>Images retained for 90 days, then automatically deleted</li>
+                    <li>Contact admin@tekup.edu for data deletion requests</li>
+                </ul>
+            </div>
+
+            <form @submit.prevent="login()">
+                <div class="form-group">
+                    <label for="studentId">Name</label>
+                    <input type="text" id="studentId" x-model="credentials.studentId" placeholder="Full name" required>
+                </div>
+
+                <button type="submit" class="btn" :disabled="loading">
+                    <span x-show="!loading">Login </span>
+                    <span x-show="loading">Authenticating...</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- CAMERA CAPTURE SCREEN -->
+        <div x-show="currentStep === 'camera'">
+            <h2 style="margin-bottom: 20px; color: #333;">Step 01: Capture</h2>
+
+
+            <div class="camera-container">
+                <video x-ref="video" autoplay playsinline x-show="!photoCaptured && cameraActive"></video>
+                <canvas x-ref="canvas"></canvas>
+
+                <div x-show="countdown > 0 && cameraActive && !photoCaptured" class="countdown" x-text="countdown">
+                </div>
+
+                <div class="capture-status" x-show="cameraActive && !photoCaptured && countdown === 0">
+                    <p>📸 Capturing photo...</p>
+                </div>
+
+                <div class="photo-preview" x-show="photoCaptured">
+                    <p style="color: #28a745; margin-bottom: 10px; font-weight: 600;">✓ Photo Captured Successfully</p>
+                    <img :src="capturedImageData" alt="Captured photo">
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button @click="retakePhoto()" class="btn btn-secondary" x-show="photoCaptured"
+                    style="margin-bottom: 10px;">
+                     Retake 
+                </button>
+
+                <button @click="uploadPhoto()" class="btn" x-show="photoCaptured" :disabled="loading">
+                    <span x-show="!loading">Continue to Topic Selection →</span>
+                    <span x-show="loading">Uploading...</span>
+                </button>
+            </div>
+
+            <div class="alert alert-warning" x-show="cameraError" style="margin-top: 20px;">
+                <strong>⚠️ Camera Access Issue</strong><br>
+                <span x-text="cameraError"></span>
+                <p style="margin-top: 10px;">Please:</p>
+                <ul style="margin-left: 20px; margin-top: 5px;">
+                    <li>Check browser permissions and allow camera access, or</li>
+                    <li>Visit the proctoring room with supervised submission, or</li>
+                    <li>Contact admin@tekup.edu for alternative arrangements</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TOPIC SELECTION SCREEN -->
+        <div x-show="currentStep === 'topics'">
+            <h2 style="margin-bottom: 20px; color: #333;">Step 2: Select Test Topics</h2>
+
+     
+
+            <div class="topic-selection">
+                <template x-for="topic in availableTopics" :key="topic.id">
+                    <div class="topic-item">
+                        <input type="checkbox" :id="'topic-' + topic.id" :value="topic.id" x-model="selectedTopics">
+                        <label :for="'topic-' + topic.id" x-text="topic.name"></label>
+                    </div>
+                </template>
+            </div>
+
+            <p style="margin: 15px 0; color: #666; font-size: 14px;">
+                Selected: <strong x-text="selectedTopics.length"></strong> topic(s)
+            </p>
+
+            <button @click="submitSelection()" class="btn" :disabled="loading || selectedTopics.length === 0">
+                <span x-show="!loading">Submit Selection</span>
+                <span x-show="loading">Submitting...</span>
+            </button>
+        </div>
+
+        <!-- SUBMISSION COMPLETE SCREEN -->
+        <div x-show="currentStep === 'submit'">
+            <div style="text-align: center; padding: 20px 0;">
+                <div style="font-size: 64px; margin-bottom: 20px;">✅</div>
+                <h2 style="color: #28a745; margin-bottom: 15px;">Submission Complete!</h2>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Your test topic selection has been recorded successfully.
+                </p>
+            </div>
+
+            <div class="submission-info">
+                <strong>Submission Details:</strong>
+                <p style="margin-top: 10px;">Student ID: <strong x-text="credentials.studentId"></strong></p>
+                <p>Topics: <strong x-text="selectedTopics.length"></strong> selected</p>
+                <p>Time: <strong x-text="new Date().toLocaleString()"></strong></p>
+            </div>
+
+            <div class="alert alert-warning" style="margin-top: 20px;">
+                <strong>⚠️ Important:</strong> You cannot resubmit. If you need to make changes,
+                contact the test administrator immediately.
+            </div>
+
+            <button @click="logout()" class="btn btn-secondary" style="margin-top: 20px;">
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function testApp() {
+            return {
+                // State
+                currentStep: 'login',
+                credentials: {
+                    studentId: '',
+                    password: 'hello'
+                },
+                sessionToken: null,
+                csrfToken: null,
+
+                // Camera
+                cameraActive: false,
+                cameraError: null,
+                photoCaptured: false,
+                capturedImageData: null,
+                photoBlob: null,
+                countdown: 3,
+                countdownInterval: null,
+
+                // Topics
+                availableTopics: [
+                    { id: 1, name: 'Mathematics - Calculus' },
+                    { id: 2, name: 'Physics - Mechanics' },
+                    { id: 3, name: 'Computer Science - Algorithms' },
+                    { id: 4, name: 'Chemistry - Organic Chemistry' },
+                    { id: 5, name: 'English - Literature Analysis' }
+                ],
+                selectedTopics: [],
+
+                // UI
+                loading: false,
+                alert: {
+                    show: false,
+                    type: 'info',
+                    message: ''
+                },
+
+                // Methods
+                showAlert(type, message, duration = 5000) {
+                    this.alert = { show: true, type, message };
+                    setTimeout(() => {
+                        this.alert.show = false;
+                    }, duration);
+                },
+
+                async login() {
+                    this.loading = true;
+
+                    try {
+                        const response = await this.mockApiCall('/api/auth/login', {
+                            studentId: this.credentials.studentId,
+                            password: this.credentials.password
+                        });
+
+                        if (response.success) {
+                            this.sessionToken = response.token;
+                            this.csrfToken = response.csrfToken;
+
+                            if (response.alreadySubmitted) {
+                                this.showAlert('error',
+                                    `You already submitted on ${response.submissionDate}. Multiple submissions are not allowed.`,
+                                    10000);
+                                this.loading = false;
+                                return;
+                            }
+
+                            this.currentStep = 'camera';
+                            this.initCamera();
+                        } else {
+                            this.showAlert('error', response.message || 'Invalid credentials');
+                        }
+                    } catch (error) {
+                        this.showAlert('error', 'Login failed. Please try again.');
+                    }
+
+                    this.loading = false;
+                },
+
+                async initCamera() {
+                    try {
+                        const stream = await navigator.mediaDevices.getUserMedia({
+                            video: {
+                                width: { ideal: 640 },
+                                height: { ideal: 480 },
+                                facingMode: 'user'
+                            }
+                        });
+
+                        this.$refs.video.srcObject = stream;
+                        this.cameraActive = true;
+                        this.cameraError = null;
+                        this.showAlert('success', 'Camera activated! Photo will be captured automatically in 3 seconds...');
+
+                        // Start countdown for automatic capture
+                        this.startCountdown();
+
+                    } catch (error) {
+                        this.cameraActive = false;
+
+                        if (error.name === 'NotAllowedError') {
+                            this.cameraError = 'Camera access was denied. Please allow camera access in your browser settings.';
+                        } else if (error.name === 'NotFoundError') {
+                            this.cameraError = 'No camera found on your device.';
+                        } else {
+                            this.cameraError = 'Camera error: ' + error.message;
+                        }
+
+                        this.showAlert('error', this.cameraError, 10000);
+                    }
+                },
+
+                startCountdown() {
+                    this.countdown = 3;
+
+                    this.countdownInterval = setInterval(() => {
+                        this.countdown--;
+
+                        if (this.countdown === 0) {
+                            clearInterval(this.countdownInterval);
+                            // Automatically capture photo
+                            setTimeout(() => {
+                                this.capturePhoto();
+                            }, 500);
+                        }
+                    }, 1000);
+                },
+
+                capturePhoto() {
+                    const video = this.$refs.video;
+                    const canvas = this.$refs.canvas;
+
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+
+                    const context = canvas.getContext('2d');
+                    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                    canvas.toBlob((blob) => {
+                        this.photoBlob = blob;
+                        this.capturedImageData = canvas.toDataURL('image/jpeg', 0.8);
+                        this.photoCaptured = true;
+
+                        // Stop camera stream
+                        const stream = video.srcObject;
+                        if (stream) {
+                            stream.getTracks().forEach(track => track.stop());
+                        }
+
+                        this.showAlert('success', 'Photo captured automatically! Review it and click Continue, or retake if needed.');
+                    }, 'image/jpeg', 0.8);
+                },
+
+                retakePhoto() {
+                    this.photoCaptured = false;
+                    this.capturedImageData = null;
+                    this.photoBlob = null;
+                    this.countdown = 3;
+                    if (this.countdownInterval) {
+                        clearInterval(this.countdownInterval);
+                    }
+                    this.initCamera();
+                },
+
+                async uploadPhoto() {
+                    if (!this.photoBlob) {
+                        this.showAlert('error', 'No photo captured');
+                        return;
+                    }
+
+                    this.loading = true;
+
+                    try {
+                        const formData = new FormData();
+                        formData.append('photo', this.photoBlob, 'student_photo.jpg');
+                        formData.append('studentId', this.credentials.studentId);
+                        formData.append('csrfToken', this.csrfToken);
+
+                        const response = await this.mockApiCall('/api/photo/upload', formData, true);
+
+                        if (response.success) {
+                            if (response.duplicate) {
+                                this.showAlert('error',
+                                    `Duplicate photo detected! A similar photo was submitted on ${response.originalDate}. ` +
+                                    `This has been flagged for manual review. Contact admin@tekup.edu if this is an error.`,
+                                    15000);
+                                this.currentStep = 'login';
+                            } else {
+                                this.showAlert('success', 'Photo verified! Select your test topics.');
+                                this.currentStep = 'topics';
+                            }
+                        } else {
+                            this.showAlert('error', response.message || 'Photo upload failed');
+                        }
+                    } catch (error) {
+                        this.showAlert('error', 'Upload failed. Please try again.');
+                    }
+
+                    this.loading = false;
+                },
+
+                async submitSelection() {
+                    if (this.selectedTopics.length === 0) {
+                        this.showAlert('error', 'Please select at least one topic');
+                        return;
+                    }
+
+                    this.loading = true;
+
+                    try {
+                        const response = await this.mockApiCall('/api/submission/submit', {
+                            studentId: this.credentials.studentId,
+                            topics: this.selectedTopics,
+                            csrfToken: this.csrfToken
+                        });
+
+                        if (response.success) {
+                            this.showAlert('success', 'Submission complete!');
+                            this.currentStep = 'submit';
+                        } else {
+                            this.showAlert('error', response.message || 'Submission failed');
+                        }
+                    } catch (error) {
+                        this.showAlert('error', 'Submission failed. Please try again.');
+                    }
+
+                    this.loading = false;
+                },
+
+                logout() {
+                    // Clear countdown if active
+                    if (this.countdownInterval) {
+                        clearInterval(this.countdownInterval);
+                    }
+
+                    this.currentStep = 'login';
+                    this.credentials = { studentId: '', password: '' };
+                    this.sessionToken = null;
+                    this.csrfToken = null;
+                    this.selectedTopics = [];
+                    this.photoCaptured = false;
+                    this.capturedImageData = null;
+                    this.countdown = 3;
+                    this.showAlert('info', 'Logged out successfully');
+                },
+
+                async mockApiCall(endpoint, data, isFormData = false) {
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+
+                    if (endpoint === '/api/auth/login') {
+                        if (data.studentId && data.password) {
+                            return {
+                                success: true,
+                                token: 'mock_session_' + Math.random(),
+                                csrfToken: 'mock_csrf_' + Math.random(),
+                                alreadySubmitted: false
+                            };
+                        }
+                        return { success: false, message: 'Invalid credentials' };
+                    }
+
+                    if (endpoint === '/api/photo/upload') {
+                        return {
+                            success: true,
+                            duplicate: false,
+                            photoHash: 'mock_hash_' + Math.random()
+                        };
+                    }
+
+                    if (endpoint === '/api/submission/submit') {
+                        return {
+                            success: true,
+                            submissionId: 'SUB_' + Date.now()
+                        };
+                    }
+
+                    return { success: false, message: 'Unknown endpoint' };
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
